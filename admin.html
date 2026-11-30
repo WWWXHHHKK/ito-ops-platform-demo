@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT 运维管理平台 · 管理后台</title>
+<meta name="description" content="IT 运维管理平台 · 任务、巡检、值班与运维运营管理后台">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-mark-orange.svg">
+<link rel="stylesheet" href="assets/css/admin.css?v=20261130z91f">
+</head>
+<body>
+
+<div id="adminStage" class="admin-stage">
+<!-- ============ 登录 / 身份选择 ============ -->
+<div id="loginView" class="login">
+  <div class="login-atmosphere" aria-hidden="true"></div>
+  <main class="login-shell">
+    <section class="login-brand">
+      <div class="login-lockup">
+        <div class="login-logo-mark"><img class="brand-logo" src="assets/img/logo-mark-orange.svg" alt=""></div>
+        <div class="login-logo-text"><b>IT 运维管理系统</b><span>OPERATIONS MANAGEMENT SYSTEM</span></div>
+      </div>
+      <div class="brand-kicker">IT OPERATIONS · 2026</div>
+      <h1>让每一次运维<br>都有迹可循</h1>
+      <p class="brand-sub">任务线上化 · 过程有迹可循 · 考核有依有据</p>
+
+      <ul class="brand-points">
+        <li>
+          <span class="point-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+          </span>
+          <span><b>任务全生命周期</b><small>拆分、派发、审批、交付与验收</small></span>
+        </li>
+        <li>
+          <span class="point-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg>
+          </span>
+          <span><b>专业组协同</b><small>应用、通信、在线、基础设施统一调度</small></span>
+        </li>
+        <li>
+          <span class="point-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+          </span>
+          <span><b>数据驱动考核</b><small>工时、质量、响应与贡献自动汇总</small></span>
+        </li>
+      </ul>
+
+      <div class="brand-foot">
+        <span class="status-dot"></span>
+        <span>演示环境运行中</span>
+        <i></i>
+        <span>SHA-01 · v3.6.2</span>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-panel-head">
+        <span class="eyebrow">SELECT ROLE</span>
+        <h2>选择演示身份</h2>
+        <p>不同角色拥有不同的菜单与操作权限，进入后可随时切换。</p>
+      </div>
+      <div class="role-grid" id="roleGrid"></div>
+      <div class="login-note">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span>本地演示环境，数据保存在本机 SQLite，不会上传云端。</span>
+      </div>
+      <button class="login-reset" id="loginReset" type="button">重置演示数据</button>
+      <button class="back-to-screen" type="button" data-href="index.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        直接查看驾驶舱大屏
+        <span>→</span>
+      </button>
+    </section>
+  </main>
+</div>
+
+<!-- ============ 应用 ============ -->
+<div id="appView" class="app" hidden>
+  <header class="appbar">
+    <a class="skip-link" href="#pageRoot">跳到主内容</a>
+    <div class="appbar-left">
+      <div class="appbar-brand">
+        <div class="brand-plate">
+          <div class="brand-mark"><img class="brand-logo" src="assets/img/logo-mark-orange.svg" alt=""></div>
+          <div class="brand-text">
+            <b>IT 运维管理系统</b>
+          </div>
+        </div>
+      </div>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <div class="appbar-right">
+      <span class="date-chip" id="dateChip">--</span>
+
+      <button class="icon-btn bell-btn" id="bellBtn" type="button" aria-label="消息通知">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        <b class="bell-count" id="bellCount" aria-hidden="true" hidden></b>
+      </button>
+
+      <button class="screen-link" type="button" data-href="index.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        驾驶舱大屏
+      </button>
+
+      <button class="appbar-switch" id="switchRoleBtn" type="button">
+        <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        切换身份
+      </button>
+
+      <div class="appbar-user" id="appbarUser"></div>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="侧边栏">
+    <nav class="side-nav" id="sideNav" aria-label="主导航"></nav>
+  </aside>
+
+  <div class="app-body">
+    <main class="page" id="pageRoot" tabindex="-1"></main>
+  </div>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="drawerRoot"></div>
+<div id="previewRoot"></div>
+<div id="notifyRoot" class="notify-root" aria-live="polite"></div>
+<div id="routeAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<div id="devDock" class="dev-dock" role="region" aria-label="开发角色切换" hidden>
+  <span class="dev-dock-label">DEV</span>
+  <button type="button" data-dev-role="leader">领导</button>
+  <button type="button" data-dev-role="manager">主管</button>
+  <button type="button" data-dev-role="employee">员工</button>
+  <button type="button" data-dev-role="admin">管理员</button>
+  <button type="button" data-dev-role="super">全局</button>
+  <button type="button" data-dev-baseline="1" title="把当前任务、状态、成果物设为今天的恢复基线">设基线</button>
+  <button type="button" data-dev-restore="1" title="恢复到今天的基线，只影响当天">恢复基线</button>
+  <button type="button" class="dev-reset" data-dev-reset="1" title="清空当天数据与成果物，恢复演示初始状态">重置今天</button>
+  <span class="dev-save" id="devSaveState">未保存</span>
+  <button type="button" class="dev-hide" data-dev-hide="1" title="隐藏开发工具（Ctrl+Alt+Shift+D 恢复）" aria-label="隐藏开发工具" aria-keyshortcuts="Control+Alt+Shift+D">&times;</button>
+</div>
+</div>
+
+<script>window.ITO_STATIC_DEMO = true; window.ITO_STATIC_DEMO_DATE = '2026-12-08';</script>
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/docx-preview.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/pptx-preview.umd.js"></script>
+<script src="assets/js/ito-data.js?v=20261130z91f"></script>
+<script src="assets/js/task-volume-data.js?v=20261130z91f"></script>
+<script src="assets/js/demo-december.js?v=20261130z91f"></script>
+<script src="assets/js/assessment.js?v=20261130z91f"></script>
+<script src="assets/js/ito-data-source.js?v=20261130z91f"></script>
+<script src="assets/js/admin.js?v=20261130z91f"></script>
+<script src="assets/js/ai-report.js?v=20261130z91f"></script>
+<script src="assets/js/admin-alerts.js?v=20261130z91f"></script>
+<script src="assets/js/deliverable-store.js?v=20261130z91f"></script>
+<script src="assets/js/deliverable-preview.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-personal.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-workload.js?v=20261130z91f"></script>
+<script src="assets/js/admin-assign.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-tasks.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-dispatch.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-ops.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-duty.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-auth-matrix.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-messages.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-config.js?v=20261130z91f"></script>
+<script src="assets/js/admin-pages-dictionary.js?v=20261130z91f"></script>
+</body>
+</html>

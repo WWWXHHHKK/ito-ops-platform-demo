@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IT 智能运维管理平台 · 运维驾驶舱</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-mark-orange.svg?v=20261130z91f">
+<link rel="apple-touch-icon" href="assets/img/logo-mark-orange-1024.png?v=20261130z91f">
+<link rel="stylesheet" href="assets/css/style.css?v=20261130z91f" />
+</head>
+<body>
+<div class="stage-shell">
+  <div class="stage" id="stage">
+
+    <div class="stage-deco" aria-hidden="true">
+      <div class="deco-grid"></div>
+      <div class="deco-glow g1"></div>
+      <div class="deco-glow g2"></div>
+      <div class="deco-beam b1"></div>
+      <div class="deco-beam b2"></div>
+      <div class="deco-scan"></div>
+    </div>
+    <div class="stage-frame" aria-hidden="true">
+      <span class="fc tl"></span><span class="fc tr"></span>
+      <span class="fc bl"></span><span class="fc br"></span>
+      <span class="rail rail-l"></span><span class="rail rail-r"></span>
+    </div>
+
+    <!-- ── 顶栏 ───────────────────────────────────── -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="datetime">
+          <span class="dt-date" id="date">2026.01.01 周四</span>
+          <time class="dt-time" id="clock">00:00:00</time>
+        </div>
+        <div class="ts-row">
+          <span class="ts-scope" title="主面板：11 月月报">11 月</span>
+          <span class="ts" data-drill="tasks" tabindex="0" role="link"><i class="dot-green"></i>在办任务 <b id="tsActive">238</b></span>
+          <span class="ts" data-drill="tasks" data-query="status=超期" tabindex="0" role="link"><i class="dot-yellow"></i>超期 <b id="tsOverdue">13</b></span>
+          <span class="ts-scope ts-scope-all" title="全平台所有日期的待处理">全平台</span>
+          <span class="ts" data-drill="dispatch" tabindex="0" role="link"><i class="dot-red"></i>待处理 <b id="tsPending">18</b></span>
+        </div>
+      </div>
+
+      <div class="title-plate">
+        <span class="tp-wing left"></span>
+        <div class="tp-box">
+          <h1>IT 智能运维管理平台</h1>
+          <p>INTELLIGENT IT OPERATIONS <b>COMMAND CENTER</b></p>
+        </div>
+        <span class="tp-wing right"></span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="live-chip" id="liveChip"><i></i><em id="liveLabel">任务态势</em></span>
+        <span class="env-badge"><b>DEMO</b>演示环境</span>
+        <span class="data-cutoff" id="dataCutoff" hidden>数据截止 11/30</span>
+        <a class="admin-link" href="admin.html" title="进入运维管理后台">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h7"/></svg>
+          <span>管理后台</span>
+        </a>
+        <div class="ctrl-group">
+          <button class="ctrl" id="liveToggle" type="button" aria-pressed="true" aria-label="暂停实时数据" title="暂停 / 恢复实时数据">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12"/><rect x="13.8" y="6" width="3.2" height="12"/></svg>
+          </button>
+          <button class="ctrl" id="fsBtn" type="button" aria-label="全屏显示" title="全屏显示">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── 主体 ───────────────────────────────────── -->
+    <main class="grid">
+
+      <!-- 左列 -->
+      <section class="col col-left">
+
+        <section class="panel panel-health">
+          <div class="panel-head">
+            <div class="ph-left"><i class="ph-idx">01</i><h2>任务健康</h2><span class="ph-en">TASK HEALTH</span><span class="ph-scope">11 月</span></div>
+            <span class="head-tag tag-warn"><i class="dot-amber"></i>需关注</span>
+          </div>
+          <div class="panel-body health-body">
+            <div class="health-hero" data-drill="tasks" tabindex="0" role="link">
+              <div class="hero-value"><strong id="healthDue">8</strong><em>项</em></div>
+              <div class="hero-copy"><b>24 小时内到期</b><span>DUE SOON · 优先安排</span></div>
+            </div>
+            <div class="health-band" aria-hidden="true">
+              <i class="hb-ok" id="hbOk" style="flex:217"></i>
+              <i class="hb-warn" id="hbWarn" style="flex:8"></i>
+              <i class="hb-bad" id="hbBad" style="flex:13"></i>
+            </div>
+            <div class="health-legend">
+              <div class="hl-ok" data-drill="tasks" tabindex="0" role="link"><b id="healthNormal">217</b><span>正常</span></div>
+              <div class="hl-warn" data-drill="tasks" tabindex="0" role="link"><b id="healthDueLegend">8</b><span>临期</span></div>
+              <div class="hl-bad" data-drill="tasks" data-query="status=超期" tabindex="0" role="link"><b id="healthOverdue">13</b><span>超期</span></div>
+            </div>
+            <div class="health-note"><i class="dot-teal"></i>健康率 <b id="healthRate">91.2%</b> · 较昨日 <b class="up-good">+2</b></div>
+          </div>
+          <div class="panel-foot"><span>判定窗口 24h</span><span>覆盖 4 个专业组</span></div>
+        </section>
+
+        <section class="panel panel-trend">
+          <div class="panel-head">
+            <div class="ph-left"><i class="ph-idx">02</i><h2>任务流量</h2><span class="ph-en">TASK FLOW</span></div>
+            <div class="seg" id="trendTabs">
+              <button type="button" class="is-active" data-range="30" aria-pressed="true">11 月月报</button>
+              <button type="button" data-range="7" aria-pressed="false" title="11 月近 7 天：11/24–11/30">近 7 天</button>
+            </div>
+          </div>
+          <div class="panel-body trend-body">
+            <div class="trend-summary">
+              <div data-drill="tasks" tabindex="0" role="link"><span>日均新增</span><b id="trendNew">23.3</b><em class="up">+12.4%</em></div>
+              <div data-drill="tasks" tabindex="0" role="link"><span>日均闭环</span><b id="trendDone">15.3</b><em class="down">-4.1%</em></div>
+              <div data-drill="tasks" tabindex="0" role="link"><span>日均净流入</span><b id="trendNet">+7.9</b><em class="neutral">件 / 天</em></div>
+            </div>
+            <div class="chart-box"><div id="ticketChart" role="img" aria-label="任务新增与闭环趋势折线图"></div></div>
+            <div class="chart-legend">
+              <span><i class="l-amber"></i>新增任务</span>
+              <span><i class="l-teal"></i>闭环任务</span>
+              <span class="legend-note">单位：件</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-alerts">
+          <div class="panel-head">
+            <div class="ph-left"><i class="ph-idx">03</i><h2>巡检执行</h2><span class="ph-en">INSPECTION</span></div>
+            <span class="head-total">4 / 5 启用</span>
+          </div>
+          <div class="panel-body inspection-body" id="inspectionList"></div>
+          <div class="panel-foot"><span>近 7 天应检 <b id="inspPlanCount">16</b> 次</span><span>累计异常 <b id="inspAbnormalCount">3</b> 项 · 整改 100%</span></div>
+        </section>
+      </section>
+
+      <!-- 中列 -->
+      <!-- 06 专业组运行态 · 数字孪生 -->
+      <section class="col col-center center-c" id="centerColumn" aria-label="专业组运行态"></section>
+
+      <section class="col col-right">
+
+        <section class="panel panel-sla">
+          <div class="panel-head">
+            <div class="ph-left"><i class="ph-idx">09</i><h2>季度考核</h2><span class="ph-en">QUARTERLY ASSESSMENT</span></div>
+            <span class="head-tag tag-ok" id="assessPeriodTag"><i class="dot-teal"></i>Q4</span>
+            <span class="head-tag tag-danger" id="assessRedTag" hidden><i class="dot-red"></i>红色警告</span>
+          </div>
+          <div class="panel-body sla-body">
+            <div class="sla-gauge-wrap">
+              <div class="sla-gauge">
+                <svg viewBox="0 0 150 150" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="slaGrad" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#1aa8ff"/>
+                      <stop offset="55%" stop-color="#35e0ff"/>
+                      <stop offset="100%" stop-color="#8ffcff"/>
+                    </linearGradient>
+                    <filter id="slaGlow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="2" result="b"/>
+                      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                  </defs>
+                  <circle class="gauge-deco" cx="75" cy="75" r="68" stroke-dasharray="2 6"/>
+                  <circle class="gauge-deco inner" cx="75" cy="75" r="42"/>
+                  <g id="gaugeTicks"></g>
+                  <circle class="gauge-track" cx="75" cy="75" r="54" transform="rotate(135 75 75)"/>
+                  <circle class="gauge-value" cx="75" cy="75" r="54" transform="rotate(135 75 75)" stroke="url(#slaGrad)" filter="url(#slaGlow)" style="stroke-dasharray:244.29 339.29"/>
+                  <line class="gauge-pass" x1="124.45" y1="105.30" x2="132.12" y2="110.01"><title>合格线 95 分</title></line>
+                </svg>
+                <div class="gauge-center" title="季度考核 = SLA 80 分 + 安质环 20 分；合格线 95 分">
+                  <strong id="assessScore">96</strong><span>分</span>
+                </div>
+              </div>
+            </div>
+            <div class="sla-metrics">
+              <div class="sla-metric" data-drill="personal" data-query="tab=assessment&amp;detail=sla" role="link" tabindex="0" aria-label="查看本季度 SLA 考核明细"><span>SLA 考核</span><b id="assessSla">78 / 80</b><em id="assessSlaNote"><span class="up">本季度扣分 13</span> · <span class="up-good">加分 +11</span></em></div>
+              <div class="sla-metric" id="assessSafetyMetric" data-drill="personal" data-query="tab=assessment&amp;detail=safety" role="link" tabindex="0" aria-label="查看本季度安质环明细"><span>安质环</span><b id="assessSafety">18 / 20</b><em class="neutral" id="assessSafetyNote">黄灯 2 · 扣分 2</em></div>
+              <div class="sla-metric" data-drill="tasks" data-query="status=超期" tabindex="0" role="link" title="任务按期率为任务时效参考，不计入考核总分"><span>任务按期率</span><b id="assessOnTime">88.9%</b><em class="neutral" id="assessOnTimeNote">超期 5.5%</em></div>
+            </div>
+          </div>
+          <div class="panel-foot"><span><i class="dot-teal"></i>合格线 <b>95</b> 分</span></div>
+        </section>
+
+        <section class="panel panel-res">
+          <div class="panel-head">
+            <div class="ph-left"><i class="ph-idx">10</i><h2>维保计划</h2><span class="ph-en">MAINTENANCE</span></div>
+            <span class="head-refresh"><b id="maintEnabled">5</b> / <b id="maintTotal">6</b> 启用</span>
+          </div>
+          <div class="panel-body maint-body" id="maintenanceList"></div>
+          <div class="panel-foot"><span>下次维保 <b id="maintNext">11-06</b></span><span>厂商 <b id="maintVendors">4</b> 家</span></div>
+        </section>
+
+        <section class="panel panel-oncall">
+          <div class="panel-head">
+            <div class="ph-left"><i class="ph-idx">11</i><h2>待办与消息</h2><span class="ph-en">ACTION CENTER</span></div>
+            <span class="head-tag"><i class="dot-amber"></i>未读 <b id="msgUnread">3</b></span>
+          </div>
+          <div class="panel-body action-body" id="actionList"></div>
+          <div class="panel-foot"><span>最近 4 条</span><span>共 <b id="msgTotal">6</b> 条</span></div>
+        </section>
+      </section>
+    </main>
+
+    <!-- ── 滚动快讯 ───────────────────────────────── -->
+    <footer class="ticker">
+      <div class="ticker-label"><i></i>运维快讯<em>OPS WIRE</em></div>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="tickerTrack">
+          <span>11 月超期任务 13 项，已按等级升级专业组处置</span><b>◆</b>
+          <span>IR-1026 网络设备日检发现 2 项异常，已生成整改任务</span><b>◆</b>
+          <span data-ticker="duty">本周值班：郭远山 · 下周值班：赵明川 · 周一 08:00 交接</span><b>◆</b>
+          <span>吴承宇工作班成员授权已过期，请及时续期</span><b>◆</b>
+          <span>10 月运维月报已生成，可在管理后台导出</span><b>◆</b>
+                </div>
+      </div>
+      <div class="ticker-meta">SHA-01 · UTC+08 · v3.6.2</div>
+    </footer>
+
+  </div>
+</div>
+
+<div class="topo-tip" id="topoTip" role="tooltip" aria-hidden="true"></div>
+
+<script>window.ITO_STATIC_DEMO = true; window.ITO_STATIC_DEMO_DATE = '2026-12-08';</script>
+<script src="vendor/echarts.min.js"></script>
+<script src="assets/js/ito-data.js?v=20261130z91f"></script>
+<script src="assets/js/task-volume-data.js?v=20261130z91f"></script>
+<script src="assets/js/demo-december.js?v=20261130z91f"></script>
+<script src="assets/js/assessment.js?v=20261130z91f"></script>
+<script src="assets/js/ito-data-source.js?v=20261130z91f"></script>
+<script src="assets/js/platform-panels.js?v=20261130z91f"></script>
+<script src="assets/js/app.js?v=20261130z91f"></script>
+<script src="assets/js/center-demo.js?v=20261130z91f"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
