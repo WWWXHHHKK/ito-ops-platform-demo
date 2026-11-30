@@ -637,11 +637,14 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; box-
 }
 .ph-left h2 {
   position: relative;
+  min-width: 0;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.13em;
   color: var(--text);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   text-shadow: 0 0 12px rgba(53, 224, 255, 0.24);
 }
 .ph-en {
@@ -664,6 +667,7 @@ button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; box-
 
 .head-tag {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 6px;
   height: 20px;

@@ -454,7 +454,7 @@
     const dq = 'week=' + encodeURIComponent(dutyNow.key);
 
     const bottom = '<div class="center-c-bottom">' +
-      panel(6, isDecDemo ? '11 月任务类型构成' : '任务类型构成', 'TYPE MIX',
+      panel(6, '任务类型构成', 'TYPE MIX',
         '<div class="type-wrap">' +
           '<div class="type-map">' +
             '<div class="tm-row" style="flex:' + mixFirstSum + '">' + mixFirst.map(mixBlock).join('') + '</div>' +
@@ -464,7 +464,7 @@
         '</div>',
         '<span class="head-tag">5 TYPES</span>'
       ) +
-      panel(7, isDecDemo ? '11 月超期时长分布' : '超期时长分布', 'AGING',
+      panel(7, '超期时长分布', 'AGING',
         '<div class="aging-wrap">' +
           '<div class="aging-chart">' + ageCols + '</div>' +
           '<div class="aging-foot"><span>平均 <b>' + ageAvg.toFixed(1) + '</b> 天</span><span>最长 <b>' + ageLongest.toFixed(1) + '</b> 天</span></div>' +
@@ -604,52 +604,21 @@
 
   let liveStep = 0;
 
-  /* 4 秒固定节拍：新增 → 健康 → 闭环 → 健康恢复 → 新增回退 → 闭环回退。 */
+  /* 4 秒节拍只做视觉脉冲，不修改任何月度数字，避免与顶部 KPI 漂移。 */
   setInterval(() => {
     if (!running()) return;
     const phase = liveStep % 6;
-    const flow = D.dashboard.today;
-    if (phase === 0) {
-      FLOW.created += 1;
-      FLOW.active += 1;
-      flow.created += 1;
-      flow.net = flow.created - flow.closed;
-    } else if (phase === 2) {
-      FLOW.closed += 1;
-      FLOW.active -= 1;
-      flow.closed += 1;
-      flow.net = flow.created - flow.closed;
-    } else if (phase === 4) {
-      FLOW.created -= 1;
-      FLOW.active -= 1;
-      flow.created -= 1;
-      flow.net = flow.created - flow.closed;
-    } else if (phase === 5) {
-      FLOW.closed -= 1;
-      FLOW.active += 1;
-      flow.closed -= 1;
-      flow.net = flow.created - flow.closed;
-    } else if (phase === 1) {
-      D.dashboard.health.normal -= 1;
-      D.dashboard.health.dueSoon += 1;
-      paintHealth();
-    } else if (phase === 3) {
-      D.dashboard.health.normal += 1;
-      D.dashboard.health.dueSoon -= 1;
-      paintHealth();
-    }
-    liveStep += 1;
-    if ([0, 2, 4, 5].indexOf(phase) > -1) {
-      render();
-      const key = phase === 0 || phase === 4 ? 'created' : 'closed';
-      const node = center.querySelector('[data-flow-detail="' + key + '"] b');
-      flash(node);
-      const kpi = center.querySelectorAll('.today-kpi b')[phase === 0 || phase === 4 ? 0 : 1];
-      flash(kpi);
+    if (phase === 0 || phase === 4) {
+      flash(center.querySelector('[data-flow-detail="created"] b'));
+      flash(center.querySelectorAll('.today-kpi b')[0]);
+    } else if (phase === 2 || phase === 5) {
+      flash(center.querySelector('[data-flow-detail="closed"] b'));
+      flash(center.querySelectorAll('.today-kpi b')[1]);
     } else {
       flash(document.getElementById('healthNormal'));
       flash(document.getElementById('healthDue'));
     }
+    liveStep += 1;
   }, 4000);
 
   render();
